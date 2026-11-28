@@ -6,7 +6,7 @@
 
 ## Problem
 
-Voice assistants usually send your audio to a server, which is slow and not great for privacy. I want to see how small and fast a keyword spotting model can get while still being accurate enough to be useful on a phone. The task is to recognize 10 spoken commands (yes, no, up, down, left, right, on, off, stop, go) from 1-second clips, plus "silence" and "unknown", so 12 classes in total. What interests me most is the trade-off: a big model is easy to make accurate, but the real challenge is keeping that accuracy after shrinking it.
+Voice assistants usually send your audio to a server, which is slow and not great for privacy. I want to see how small and fast a keyword spotting model can get while still being accurate enough to be useful on a phone. The task is to recognize 10 spoken commands (bəli, xeyr, yuxarı, aşağı, sol, sağ, yandır, söndür, dayan, get) from 1-second clips, plus "silence" and "unknown", so 12 classes in total. What interests me most is the trade-off: a big model is easy to make accurate, but the real challenge is keeping that accuracy after shrinking it.
 
 ## Dataset
 
