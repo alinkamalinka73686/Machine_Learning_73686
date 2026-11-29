@@ -2,7 +2,7 @@
 
 **Student:** Alina Muradova | **ID:** 73686
 
-**Title:** Keyword Spotting on a Small Budget: Compressing a Speech Command Recognizer for On-Device Use
+**Title:** Keyword Spotting on a Small Budget: Compressing an Azerbaijani Speech Command Recognizer for On-Device Use
 
 ## Problem
 
@@ -10,7 +10,11 @@ Voice assistants usually send your audio to a server, which is slow and not grea
 
 ## Dataset
 
-I will use Google Speech Commands v2 (about 105,000 clips from roughly 2,600 speakers), loaded through torchaudio. I will use the official validation and test lists, because they split the data by speaker. This means nobody who is in the training set shows up in the test set, which avoids the kind of leakage we talked about in Lab 4. "Silence" examples are cut from the background noise files, and I will downsample "unknown" so it doesn't dominate. Before training I will run validation checks (clip length, corrupted files, class balance) and report any problems instead of silently dropping data. The whole pipeline runs from a YAML config with seed 42, and I will save a SHA256 hash of the processed data and write a data card.
+I will use Google Speech Commands v2 (about 105,000 English clips from roughly 2,600 speakers) to pretrain the teacher model, loaded through torchaudio with the official validation and test lists, which are split by speaker.
+
+Since the commands in this project are in Azerbaijani, I will then fine-tune and evaluate on my own dataset. I will record 1-second clips of the 10 commands myself and with volunteer speakers, take "unknown" examples from the Mozilla Common Voice Azerbaijani corpus, and cut "silence" from background noise recordings. I will split this data by speaker, so nobody from the training set appears in validation or test, which avoids data leakage. I will also downsample "unknown" so it doesn't dominate. Because the Azerbaijani set will be small, I will add time shifts and background noise to the training data only.
+
+Before training, I will check clip length, corrupted files and class balance, and report any problems instead of quietly dropping data. The whole pipeline runs from a YAML config with seed 42. I will save a SHA256 hash of the processed data and write a data card with the number of speakers and how the recordings were made.
 
 ## Success metric
 
