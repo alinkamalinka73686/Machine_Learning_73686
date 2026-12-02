@@ -1,0 +1,104 @@
+{
+  "torch": "2.14.1+cu130",
+  "machine": "x86_64",
+  "backend": "fbgemm",
+  "train_device": "cuda",
+  "manual": [
+    {
+      "bits": 8,
+      "scaling": "per-tensor",
+      "mse": 2.2303586320049362e-06,
+      "levels_used": 142,
+      "accuracy_all_weights": 0.918
+    },
+    {
+      "bits": 8,
+      "scaling": "per-channel",
+      "mse": 5.259814201963309e-07,
+      "levels_used": 252,
+      "accuracy_all_weights": 0.9184
+    },
+    {
+      "bits": 4,
+      "scaling": "per-tensor",
+      "mse": 0.0007376435096375644,
+      "levels_used": 12,
+      "accuracy_all_weights": 0.9125
+    },
+    {
+      "bits": 4,
+      "scaling": "per-channel",
+      "mse": 0.00017282049520872533,
+      "levels_used": 15,
+      "accuracy_all_weights": 0.9165
+    },
+    {
+      "bits": 2,
+      "scaling": "per-tensor",
+      "mse": 0.00767062371596694,
+      "levels_used": 3,
+      "accuracy_all_weights": 0.0969
+    },
+    {
+      "bits": 2,
+      "scaling": "per-channel",
+      "mse": 0.0054243882186710835,
+      "levels_used": 3,
+      "accuracy_all_weights": 0.2661
+    }
+  ],
+  "calibration": {
+    "real": 0.9169,
+    "noise": 0.8377
+  },
+  "onnx": {
+    "max_diff": 1.1444091796875e-05,
+    "accuracy": 0.9189,
+    "latency_ms": 0.3842479999320858,
+    "size_mb": 4.106233
+  },
+  "variants": [
+    {
+      "variant": "baseline",
+      "accuracy": 0.9189,
+      "size_mb": 4.095877,
+      "latency_ms": 1.2587014999780877
+    },
+    {
+      "variant": "pruned",
+      "accuracy": 0.9185,
+      "size_mb": 1.975173,
+      "latency_ms": 0.7050895000020319
+    },
+    {
+      "variant": "distilled",
+      "accuracy": 0.8975,
+      "size_mb": 0.409925,
+      "latency_ms": 0.4271120000112205
+    },
+    {
+      "variant": "dynamic quant",
+      "accuracy": 0.9193,
+      "size_mb": 1.308393,
+      "latency_ms": 1.2493435000351383
+    },
+    {
+      "variant": "static quant",
+      "accuracy": 0.9169,
+      "size_mb": 1.051563,
+      "latency_ms": 0.8120620000227063
+    },
+    {
+      "variant": "pruned + quant",
+      "accuracy": 0.9174,
+      "size_mb": 0.519275,
+      "latency_ms": 0.710919499965712
+    },
+    {
+      "variant": "distilled + quant",
+      "accuracy": 0.8964,
+      "size_mb": 0.117803,
+      "latency_ms": 0.6220719999419089
+    }
+  ]
+}
