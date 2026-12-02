@@ -1,0 +1,10 @@
+{
+  "model": "LogisticRegression",
+  "dataset": "UCI Adult (Lab 4 pipeline)",
+  "train_rows": 34165,
+  "test_rows": 14653,
+  "accuracy": 0.8578,
+  "f1": 0.6696,
+  "data_sha256": "c107b49e630cb60cae706c1e52d99da9755ae9b005f854fbd8c9ff5e16d76ead",
+  "sklearn_version": "1.6.1"
+}
