@@ -50,4 +50,4 @@ print(f"cold start: {cold_ms:.3f} ms ({cold_ms / p50:.1f}x p50)")
 print(f"p50: {p50:.3f} ms")
 print(f"p95: {p95:.3f} ms")
 print(f"p99: {p99:.3f} ms")
-print(f"mean: {np.mean(times):.3f}
+print(f"mean: {np.mean(times):.3f} ms")
