@@ -69,7 +69,7 @@ Scaling is clearly below the ideal linear speedup. For batch 1 the work per call
 
 ![Roofline](results/roofline.png)
 
-Published peaks used (theoretical, FP32): **806.4 GFLOP/s** (4 P-cores at 4.6 GHz with 32 FLOP/cycle plus 4 E-cores at 3.4 GHz with 16 FLOP/cycle, AVX2 FMA) and **83.2 GB/s** memory bandwidth (DDR5-5200, dual channel, as listed on Intel ARK). Ridge point = 806.4 / 83.2 = 9.69 FLOP/byte. *(Add the source links you used in your own write-up.)*
+Published peaks used (theoretical, FP32): **806.4 GFLOP/s** (4 P-cores at 4.6 GHz with 32 FLOP/cycle plus 4 E-cores at 3.4 GHz with 16 FLOP/cycle, AVX2 FMA) and **83.2 GB/s** memory bandwidth (DDR5-5200, dual channel, as listed on Intel ARK). Ridge point = 806.4 / 83.2 = 9.69 FLOP/byte. Sources: Intel product page for the i5-13420H (https://www.intel.com/content/www/us/en/products/sku/232173/x/specifications.html), which lists memory support up to DDR5-5200 MT/s. Bandwidth = 2 channels x 8 bytes x 5200 MT/s = 83.2 GB/s (the third-party site eatyourbytes.com lists the same value). The 806.4 GFLOP/s peak is my own calculation from core counts and maximum clocks, assuming AVX2 FMA throughput of 32 FLOP/cycle per P-core and 16 FLOP/cycle per E-core, not a number published by Intel.
 
 | Workload | Time | Achieved | % of peak | Arithmetic intensity | Class |
 |---|---|---|---|---|---|
