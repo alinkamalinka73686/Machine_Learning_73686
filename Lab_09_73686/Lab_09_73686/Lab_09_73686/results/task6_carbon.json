@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "epochs": 1,
+  "batch_size": 128,
+  "inference_runs": 20000,
+  "training": {
+    "name": "training",
+    "duration_s": 29.138346099993214,
+    "energy_kwh": 0.00025232089305629287,
+    "cpu_energy_kwh": 0.00017153908277800002,
+    "ram_energy_kwh": 8.078181027829285e-05,
+    "co2_kg": 0.00014851607765293398,
+    "country": "Poland",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-13420H"
+  },
+  "inference": {
+    "name": "inference",
+    "duration_s": 8.075346799974795,
+    "energy_kwh": 7.648975111087367e-05,
+    "cpu_energy_kwh": 4.769750972200001e-05,
+    "ram_energy_kwh": 2.8792241388873664e-05,
+    "co2_kg": 4.5021867503860245e-05,
+    "country": "Poland",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-13420H"
+  },
+  "energy_per_inference_j": 0.01376815519995726,
+  "equivalent_inferences_per_training": 65975.08539164884
+}
