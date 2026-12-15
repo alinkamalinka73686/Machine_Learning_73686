@@ -22,3 +22,32 @@ class CNN(nn.Module):
         x = F.max_pool2d(F.relu(self.conv3(x)), 2)
         x = self.drop(F.relu(self.fc1(x.flatten(1))))
         return self.fc2(x)
+
+
+torch.manual_seed(42)
+np.random.seed(42)
+model = CNN().eval()
+x = torch.randn(1, 1, 28, 28)
+
+with torch.inference_mode():
+    t0 = time.perf_counter()
+    model(x)
+    cold_ms = (time.perf_counter() - t0) * 1000
+
+    for _ in range(10):
+        model(x)
+
+    times = []
+    for _ in range(100):
+        t0 = time.perf_counter()
+        model(x)
+        times.append((time.perf_counter() - t0) * 1000)
+
+p50, p95, p99 = np.percentile(times, [50, 95, 99])
+
+print("threads:", torch.get_num_threads())
+print(f"cold start: {cold_ms:.3f} ms ({cold_ms / p50:.1f}x p50)")
+print(f"p50: {p50:.3f} ms")
+print(f"p95: {p95:.3f} ms")
+print(f"p99: {p99:.3f} ms")
+print(f"mean: {np.mean(times):.3f}
