@@ -1,0 +1,105 @@
+{
+  "threads": 8,
+  "warmup": 10,
+  "repetitions": 100,
+  "seed": 42,
+  "peak_gflops": 806.4,
+  "peak_bw_gbs": 83.2,
+  "ridge_point": 9.692307692307692,
+  "rows": [
+    {
+      "workload": "matmul n=128",
+      "kind": "matmul",
+      "size": 128,
+      "time_ms": 0.028550013666972518,
+      "achieved_gflops": 146.9107527907103,
+      "pct_of_peak_gflops": 18.21809930440356,
+      "arithmetic_intensity": 21.333333333333332,
+      "bound": "compute-bound"
+    },
+    {
+      "workload": "matmul n=256",
+      "kind": "matmul",
+      "size": 256,
+      "time_ms": 0.09854999370872974,
+      "achieved_gflops": 340.48132056884833,
+      "pct_of_peak_gflops": 42.22238598324012,
+      "arithmetic_intensity": 42.666666666666664,
+      "bound": "compute-bound"
+    },
+    {
+      "workload": "matmul n=512",
+      "kind": "matmul",
+      "size": 512,
+      "time_ms": 0.7152000325731933,
+      "achieved_gflops": 375.32919990817874,
+      "pct_of_peak_gflops": 46.54379959178804,
+      "arithmetic_intensity": 85.33333333333333,
+      "bound": "compute-bound"
+    },
+    {
+      "workload": "matmul n=1024",
+      "kind": "matmul",
+      "size": 1024,
+      "time_ms": 6.3261500326916575,
+      "achieved_gflops": 339.46138439689935,
+      "pct_of_peak_gflops": 42.09590580318692,
+      "arithmetic_intensity": 170.66666666666666,
+      "bound": "compute-bound"
+    },
+    {
+      "workload": "matmul n=2048",
+      "kind": "matmul",
+      "size": 2048,
+      "time_ms": 63.512499968055636,
+      "achieved_gflops": 270.4958739246734,
+      "pct_of_peak_gflops": 33.5436351593097,
+      "arithmetic_intensity": 341.3333333333333,
+      "bound": "compute-bound"
+    },
+    {
+      "workload": "add N=1048576",
+      "kind": "add",
+      "size": 1048576,
+      "time_ms": 0.12420001439750195,
+      "achieved_gflops": 8.442639923084341,
+      "achieved_bw_gbs": 101.3116790770121,
+      "pct_of_peak_bw": 121.76884504448569,
+      "arithmetic_intensity": 0.08333333333333333,
+      "bound": "memory-bound"
+    },
+    {
+      "workload": "add N=4194304",
+      "kind": "add",
+      "size": 4194304,
+      "time_ms": 1.180699997348711,
+      "achieved_gflops": 3.5523875746746896,
+      "achieved_bw_gbs": 42.62865089609628,
+      "pct_of_peak_bw": 51.236359250115726,
+      "arithmetic_intensity": 0.08333333333333333,
+      "bound": "memory-bound"
+    },
+    {
+      "workload": "add N=16777216",
+      "kind": "add",
+      "size": 16777216,
+      "time_ms": 4.706500010797754,
+      "achieved_gflops": 3.564690526189174,
+      "achieved_bw_gbs": 42.77628631427009,
+      "pct_of_peak_bw": 51.41380566619,
+      "arithmetic_intensity": 0.08333333333333333,
+      "bound": "memory-bound"
+    },
+    {
+      "workload": "add N=33554432",
+      "kind": "add",
+      "size": 33554432,
+      "time_ms": 9.58009998430498,
+      "achieved_gflops": 3.5025137582041967,
+      "achieved_bw_gbs": 42.03016509845036,
+      "pct_of_peak_bw": 50.51702535871437,
+      "arithmetic_intensity": 0.08333333333333333,
+      "bound": "memory-bound"
+    }
+  ]
+}

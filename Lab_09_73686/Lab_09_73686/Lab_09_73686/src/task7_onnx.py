@@ -87,7 +87,8 @@ runs = {"PyTorch": [], "ONNX Runtime": []}
 with torch.inference_mode():
     for _ in range(N_RUNS):
         runs["PyTorch"].append(measure(pt_fn))
-        runs["ONNX Runtime"].append(measure(ort_fn))
+for _ in range(N_RUNS):
+    runs["ONNX Runtime"].append(measure(ort_fn))
 
 summary = {}
 for name, data in runs.items():
