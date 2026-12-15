@@ -158,7 +158,6 @@ else:
     torch.save(distilled.state_dict(), "distilled.pt")
 print("distilled:", evaluate(distilled), n_params(distilled))
 
-## Task 1: Manual quantization of one weight tensor (`conv2.weight`)
 
 
 def quantize(W, bits, per_channel=False):
@@ -198,7 +197,6 @@ plt.xticks([2, 4, 8]); plt.xlabel("bits"); plt.ylabel("MSE (log scale)")
 plt.legend(); plt.grid(alpha=0.3)
 plt.savefig("manual_mse.png", dpi=150, bbox_inches="tight"); plt.show()
 
-## Task 2: Post-training dynamic quantization
 
 
 machine = platform.machine().lower()
