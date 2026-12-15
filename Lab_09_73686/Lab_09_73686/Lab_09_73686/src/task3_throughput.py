@@ -58,11 +58,11 @@ with torch.inference_mode():
         print(f"batch {b:4d}: median {med*1000:8.3f} ms | "
               f"throughput {b/med:10.1f} samples/s")
 
-plateau = None
-for prev, cur in zip(rows, rows[1:]):
-    gain = cur["throughput"] / prev["throughput"] - 1
-    if gain < 0.10:
-        plateau = prev["batch"]
+plateau = rows[-1]["batch"]
+for i in range(len(rows) - 1):
+    if all(rows[j + 1]["throughput"] / rows[j]["throughput"] - 1 < 0.10
+           for j in range(i, len(rows) - 1)):
+        plateau = rows[i]["batch"]
         break
 print("throughput-un artmağı dayandığı batch ölçüsü:",
       plateau if plateau else "dayanmayıb")
