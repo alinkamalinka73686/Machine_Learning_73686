@@ -51,3 +51,45 @@ print(f"p50: {p50:.3f} ms")
 print(f"p95: {p95:.3f} ms")
 print(f"p99: {p99:.3f} ms")
 print(f"mean: {np.mean(times):.3f} ms")
+
+from pathlib import Path
+import json
+
+out = Path(__file__).resolve().parent.parent / "results"
+out.mkdir(exist_ok=True)
+
+times = np.array(times)
+mean, std = times.mean(), times.std()
+
+plt.figure(figsize=(8, 5))
+plt.hist(times, bins=30, color="steelblue", edgecolor="white")
+plt.axvline(p50, color="green", ls="--", label=f"p50 = {p50:.2f} ms")
+plt.axvline(p95, color="orange", ls="--", label=f"p95 = {p95:.2f} ms")
+plt.axvline(p99, color="red", ls="--", label=f"p99 = {p99:.2f} ms")
+plt.xlabel("Latency (ms)")
+plt.ylabel("Count")
+plt.title("Single-sample latency, Fashion-MNIST CNN (100 runs)")
+plt.legend()
+plt.tight_layout()
+plt.savefig(out / "latency_hist.png", dpi=150)
+
+plt.figure(figsize=(8, 4))
+plt.plot(times, marker=".", lw=0.8)
+plt.axhline(p50, color="green", ls="--", label="p50")
+plt.xlabel("Run index")
+plt.ylabel("Latency (ms)")
+plt.title("Latency per run")
+plt.legend()
+plt.tight_layout()
+plt.savefig(out / "latency_runs.png", dpi=150)
+
+with open(out / "task2_latency.json", "w") as f:
+    json.dump({
+        "cold_start_ms": cold_ms,
+        "p50_ms": p50, "p95_ms": p95, "p99_ms": p99,
+        "mean_ms": mean, "std_ms": std,
+        "min_ms": times.min(), "max_ms": times.max(),
+        "threads": torch.get_num_threads(),
+    }, f, indent=2)
+
+print(f"std: {std:.3f} ms, min: {times.min():.3f}, max: {times.max():.3f}")
