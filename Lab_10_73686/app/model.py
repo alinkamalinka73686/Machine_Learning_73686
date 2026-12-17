@@ -1,4 +1,3 @@
-"""ONNX Runtime wrapper. The session is created once, at service startup."""
 import os
 from pathlib import Path
 
@@ -7,7 +6,7 @@ import onnxruntime as ort
 
 
 class OnnxClassifier:
-    load_count = 0  # how many times a model was loaded in this process (used by a test)
+    load_count = 0  
 
     def __init__(self, path, threads=None):
         path = Path(path)
@@ -25,7 +24,6 @@ class OnnxClassifier:
         )
         self.input_name = self.session.get_inputs()[0].name
         OnnxClassifier.load_count += 1
-        # Warm-up call so that the first real request does not pay the cold-start cost (see Lab 9).
         self.predict(np.zeros((1, 1, 28, 28), dtype=np.float32))
 
     def predict(self, batch: np.ndarray) -> np.ndarray:
