@@ -1,4 +1,3 @@
-"""FastAPI inference service for the Fashion-MNIST CNN (ONNX Runtime backend)."""
 import os
 import time
 from contextlib import asynccontextmanager
