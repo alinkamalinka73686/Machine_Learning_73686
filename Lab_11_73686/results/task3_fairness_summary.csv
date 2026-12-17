@@ -1,0 +1,5 @@
+attribute,stage,accuracy,DP_diff,EO_diff
+sex,baseline,0.8514,0.1803,0.1334
+sex,per-group thresholds,0.8495,0.15,0.0541
+race,baseline,0.8514,0.1586,0.1509
+race,per-group thresholds,0.8497,0.1432,0.1434
