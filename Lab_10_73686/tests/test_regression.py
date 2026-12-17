@@ -7,7 +7,7 @@ from app.main import MODEL_PATH
 from app.model import OnnxClassifier
 
 LAB8_ACCURACY = 0.9189            # accuracy of the Lab 8 baseline model (Fashion-MNIST CNN)
-THRESHOLD = 0.99  # 0.8989
+THRESHOLD = LAB8_ACCURACY - 0.02  # 0.8989
 DATA = Path(__file__).parent / "data" / "test_1000.npz"
 
 
