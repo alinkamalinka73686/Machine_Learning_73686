@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 data/
+
+Lab_11_73686/data/MNIST/

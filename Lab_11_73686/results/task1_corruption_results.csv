@@ -1,0 +1,13 @@
+corruption,level,accuracy
+Gaussian noise (sigma),0.0,0.9882
+Gaussian noise (sigma),0.05,0.9889
+Gaussian noise (sigma),0.1,0.9888
+Gaussian noise (sigma),0.2,0.9843
+Blur (radius),0.0,0.9882
+Blur (radius),1.0,0.9853
+Blur (radius),2.0,0.9646
+Brightness (factor),0.5,0.9856
+Brightness (factor),0.75,0.9881
+Brightness (factor),1.0,0.9882
+Brightness (factor),1.25,0.9889
+Brightness (factor),1.5,0.9881
