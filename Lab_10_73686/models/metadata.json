@@ -1,0 +1,33 @@
+{
+  "model": "Fashion-MNIST CNN (Lab 7/8/9 architecture), ONNX",
+  "seed": 42,
+  "epochs": 10,
+  "torch": "2.14.1+cpu",
+  "input": {
+    "shape": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ]
+  },
+  "output": {
+    "shape": [
+      1,
+      10
+    ],
+    "meaning": "class probabilities (softmax)"
+  },
+  "onnx_sha256": "1aa996579af36e2985579ab5213d29bb20c27ff939f2e4bf48707dda7d3a018e",
+  "onnx_size_mb": 4.095,
+  "max_abs_diff_torch_vs_onnx": 5.364418029785156e-07,
+  "accuracy_full_test_set": 0.9238,
+  "accuracy_fixed_1000": 0.932,
+  "lab8_reference_accuracy": 0.9189,
+  "regression_threshold": 0.8989
+}

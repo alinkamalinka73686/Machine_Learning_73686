@@ -117,6 +117,7 @@ def main():
 
     # ---- verify the ONNX file: parity with PyTorch and accuracy
     session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    model.eval()
     sample = (torch.from_numpy(images_u8[:256]).float() / 255.0).unsqueeze(1)
     with torch.inference_mode():
         torch_probs = F.softmax(model(sample), dim=1).numpy()
