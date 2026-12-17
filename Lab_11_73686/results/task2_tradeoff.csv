@@ -1,0 +1,3 @@
+model,clean_acc,robust_acc (eps=0.03)
+Standard,0.9882,0.9735
+Adversarial training,0.9874,0.9763

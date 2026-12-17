@@ -1,0 +1,11 @@
+model,epsilon,accuracy
+Standard,0.0,0.9882
+Standard,0.01,0.9842
+Standard,0.02,0.9793
+Standard,0.05,0.953
+Standard,0.1,0.8456
+Adversarial training,0.0,0.9874
+Adversarial training,0.01,0.9836
+Adversarial training,0.02,0.9802
+Adversarial training,0.05,0.9667
+Adversarial training,0.1,0.9193
