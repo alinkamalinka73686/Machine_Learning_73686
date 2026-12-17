@@ -39,3 +39,12 @@ Client = measured by Locust (full HTTP round trip). Server = measured inside `/p
 - Locust ran on the same machine as the service, so both compete for CPU; real numbers on separate machines would be somewhat better.
 
 See `docs/RETRAINING_POLICY.md` for the retraining trigger policy.
+
+## Drift Alert Demonstration
+`python scripts/simulate_drift.py` sends 500 normal and 500 brightness-shifted (+0.25) images through the API.
+Normal traffic gives `OK`; shifted traffic gives `ALERT` (PSI > 0.2 and KS p < 0.01).
+See `logs/alerts.jsonl` and `logs/requests.jsonl`.
+
+## Hidden Technical Debt
+1. **Narrow drift monitoring.** Drift is detected only from the mean pixel intensity of each image. Changes that keep the mean the same (rotated or flipped images, a different class mix with similar brightness) can go unnoticed while accuracy drops. The daily check and retraining trigger are also not scheduled automatically. Fix: also monitor the predicted-class distribution and confidence, and run the check as a scheduled job.
+2. **Duplicated preprocessing (training/serving skew).** Scaling by `/255` is repeated in the training script, tests, drift simulation and load test, while the service only checks that values are in [0, 1]. An input with a wrong scale or inverted colours can pass validation and give wrong predictions without any error. Fix: keep one shared preprocessing function and version it together with the model.
