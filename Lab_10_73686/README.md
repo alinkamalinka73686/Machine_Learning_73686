@@ -22,9 +22,20 @@ python scripts/simulate_drift.py            # normal traffic, then shifted traff
 python scripts/check_drift.py               # drift check on the last 500 logged requests
 ```
 
-## Load test (service must be running, logging to logs/loadtest_requests.jsonl)
-```
-python loadtest/run_loadtest.py
-```
+## Load Testing (Locust)
+
+| Users | Requests | Failures | Req/s | Client p50 (ms) | Client p95 (ms) | Client p99 (ms) | Server p50 (ms) | Server p95 (ms) | Server p99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6037 | 0 | 206.4 | 4 | 7 | 8 | 0.663 | 1.24 | 1.627 |
+| 10 | 13235 | 0 | 449.1 | 21 | 26 | 54 | 0.918 | 1.813 | 2.559 |
+| 50 | 13815 | 0 | 468.0 | 100 | 130 | 140 | 1.315 | 3.69 | 4.929 |
+| 100 | 13278 | 0 | 449.3 | 220 | 260 | 280 | 1.084 | 3.261 | 5.176 |
+
+Client = measured by Locust (full HTTP round trip). Server = measured inside `/predict` (validation + ONNX inference).
+
+**Comparison with Lab 9 (offline, PyTorch, batch size 1: p50/p95/p99 = 0.33 / 0.72 / 0.77 ms):**
+- At 1 user the server-side latency (0.66 / 1.24 / 1.63 ms) is about 2x the offline number, because it also includes input validation, hashing and request logging. The client-side latency (4 / 7 / 8 ms) is another 3-4 ms higher due to HTTP and JSON parsing of a 28×28 payload.
+- Throughput saturates at roughly 450-470 req/s already at 10 users (single uvicorn worker, one ONNX thread). Beyond that, extra users only wait in the queue: client latency grows almost linearly (21 → 100 → 220 ms at p50), while the server-side time stays at 1-5 ms. So the online slowdown comes from queueing, not from slower inference.
+- Locust ran on the same machine as the service, so both compete for CPU; real numbers on separate machines would be somewhat better.
 
 See `docs/RETRAINING_POLICY.md` for the retraining trigger policy.
