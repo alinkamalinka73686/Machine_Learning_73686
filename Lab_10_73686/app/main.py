@@ -21,7 +21,6 @@ MODEL_PATH = Path(os.environ.get("MODEL_PATH", ROOT / "models" / "fashion_cnn.on
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # The model is loaded exactly once, when the service starts.
     app.state.model = OnnxClassifier(MODEL_PATH)
     yield
 
@@ -30,7 +29,7 @@ app = FastAPI(title="Fashion-MNIST inference service", version="1.0", lifespan=l
 
 
 class PredictRequest(BaseModel):
-    image: List[List[float]]  # 28 x 28, float values in [0, 1]
+    image: List[List[float]]  
 
 
 class PredictResponse(BaseModel):
@@ -79,7 +78,7 @@ def predict(payload: PredictRequest, request: Request):
         "prediction": pred,
         "confidence": round(confidence, 6),
         "latency_ms": round(latency_ms, 4),
-        "input_mean": round(float(image.mean()), 6),  # feature used for drift detection
+        "input_mean": round(float(image.mean()), 6), 
     })
     return PredictResponse(
         probabilities=[float(p) for p in probs],
