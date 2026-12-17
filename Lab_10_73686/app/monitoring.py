@@ -1,4 +1,3 @@
-"""Request logging, drift detection, alerting and the retraining policy."""
 import json
 import os
 import threading
@@ -13,9 +12,9 @@ DEFAULT_REQUEST_LOG = ROOT / "logs" / "requests.jsonl"
 DEFAULT_ALERT_LOG = ROOT / "logs" / "alerts.jsonl"
 DEFAULT_REFERENCE = ROOT / "models" / "reference_means.npy"
 
-KS_ALPHA = 0.01        # alert if KS p-value < 0.01
-PSI_THRESHOLD = 0.2    # alert if PSI > 0.2
-MIN_SAMPLES = 30       # do not test on fewer recent requests than this
+KS_ALPHA = 0.01       
+PSI_THRESHOLD = 0.2   
+MIN_SAMPLES = 30       
 
 _lock = threading.Lock()
 
@@ -62,7 +61,6 @@ def log_request(record: dict) -> None:
     append_jsonl(request_log_path(), record)
 
 
-# ---------------------------------------------------------------- drift detection
 
 def population_stability_index(reference, recent, bins: int = 10) -> float:
     """PSI between the reference and the recent sample (bins taken from reference quantiles)."""
@@ -120,8 +118,6 @@ def run_drift_check(last_n: int = 500, reference_path=DEFAULT_REFERENCE, phase=N
     append_jsonl(alert_log_path(), entry)
     return entry
 
-
-# ---------------------------------------------------------------- retraining policy
 
 def should_retrain(daily_alerts, accuracy_drop=None, consecutive_days: int = 3,
                    max_accuracy_drop: float = 0.05) -> dict:
