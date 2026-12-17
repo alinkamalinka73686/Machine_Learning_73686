@@ -27,7 +27,7 @@ LAB8_ACCURACY = 0.9189
 THRESHOLD = round(LAB8_ACCURACY - 0.02, 4)
 
 
-class CNN(nn.Module):  # same architecture as Lab 7 / 8 / 9
+class CNN(nn.Module): 
     def __init__(self, c1=32, c2=64, c3=128, h=800):
         super().__init__()
         self.conv1 = nn.Conv2d(1, c1, 3, padding=1)
@@ -75,7 +75,7 @@ def main():
     np.random.seed(42)
     torch.manual_seed(42)
 
-    to_tensor = transforms.ToTensor()  # pixels / 255 -> float32 in [0, 1]
+    to_tensor = transforms.ToTensor()  
     train_ds = datasets.FashionMNIST(args.data_dir, train=True, download=True, transform=to_tensor)
     test_ds = datasets.FashionMNIST(args.data_dir, train=False, download=True, transform=to_tensor)
     train_loader = DataLoader(train_ds, batch_size=128, shuffle=True)
@@ -92,7 +92,6 @@ def main():
         print(f"epoch {epoch + 1}/{args.epochs}  test accuracy {evaluate(model, test_loader):.4f}", flush=True)
     model.eval()
 
-    # ---- export to ONNX
     models_dir = ROOT / "models"
     models_dir.mkdir(exist_ok=True)
     onnx_path = models_dir / "fashion_cnn.onnx"
@@ -103,19 +102,16 @@ def main():
         opset_version=17, dynamo=False,
     )
 
-    # ---- fixed 1000 test images for the regression test (first 1000 images of the test set)
     data_dir = ROOT / "tests" / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     images_u8 = test_ds.data[:1000].numpy().astype(np.uint8)
     labels = test_ds.targets[:1000].numpy().astype(np.int64)
     np.savez_compressed(data_dir / "test_1000.npz", images=images_u8, labels=labels)
 
-    # ---- reference distribution for drift detection (mean pixel intensity of 10 000 training images)
     idx = np.random.default_rng(42).choice(len(train_ds), 10000, replace=False)
     reference = (train_ds.data[idx].float() / 255.0).mean(dim=(1, 2)).numpy().astype(np.float32)
     np.save(models_dir / "reference_means.npy", reference)
 
-    # ---- verify the ONNX file: parity with PyTorch and accuracy
     session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
     model.eval()
     sample = (torch.from_numpy(images_u8[:256]).float() / 255.0).unsqueeze(1)
