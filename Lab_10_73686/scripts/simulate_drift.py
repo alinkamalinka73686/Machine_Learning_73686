@@ -1,8 +1,3 @@
-"""Drift demonstration: normal traffic, then brightness-shifted traffic, through the real API.
-
-Usage (from Lab_10_73686):  python scripts/simulate_drift.py
-Result: logs/requests.jsonl (all requests) and logs/alerts.jsonl (drift checks, ALERT/OK).
-"""
 import os
 import sys
 from pathlib import Path
@@ -15,15 +10,15 @@ sys.path.insert(0, str(ROOT))
 LOGS = ROOT / "logs"
 os.environ["REQUEST_LOG_PATH"] = str(LOGS / "requests.jsonl")
 os.environ["ALERT_LOG_PATH"] = str(LOGS / "alerts.jsonl")
-for name in ("requests.jsonl", "alerts.jsonl"):  # start from empty logs so the demo is reproducible
+for name in ("requests.jsonl", "alerts.jsonl"):  
     (LOGS / name).unlink(missing_ok=True)
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient  
 
-from app.main import app  # noqa: E402
-from app.monitoring import run_drift_check, should_retrain  # noqa: E402
+from app.main import app  
+from app.monitoring import run_drift_check, should_retrain  
 
-SHIFT = 0.25   # brightness shift added to every pixel (then clipped to [0, 1])
+SHIFT = 0.25   
 N = 500
 
 data = np.load(ROOT / "tests" / "data" / "test_1000.npz")
