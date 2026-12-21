@@ -1,0 +1,5 @@
+slice,n,accuracy
+darkest 25%,250,0.956
+dark-mid,250,0.952
+bright-mid,250,0.928
+brightest 25%,250,0.892

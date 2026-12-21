@@ -1,0 +1,11 @@
+class,n,accuracy,mean_confidence_when_wrong
+Shirt,97,0.8351,0.7101
+Pullover,111,0.8919,0.7212
+T-shirt/top,107,0.8972,0.5956
+Dress,93,0.9032,0.7011
+Coat,115,0.913,0.7241
+Ankle boot,95,0.9474,0.893
+Bag,95,0.9789,0.6679
+Sandal,87,0.9885,0.727
+Sneaker,95,0.9895,0.6784
+Trouser,105,0.9905,0.997

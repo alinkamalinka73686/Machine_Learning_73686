@@ -1,0 +1,24 @@
+true,predicted,count
+T-shirt/top,Shirt,8
+Shirt,Pullover,6
+Coat,Pullover,6
+Pullover,Shirt,5
+Shirt,Coat,5
+Dress,T-shirt/top,4
+Pullover,Coat,4
+Ankle boot,Sneaker,4
+Shirt,Dress,3
+Dress,Shirt,3
+Pullover,T-shirt/top,3
+Shirt,T-shirt/top,2
+Bag,T-shirt/top,2
+T-shirt/top,Pullover,2
+Coat,Dress,2
+Coat,Shirt,2
+T-shirt/top,Bag,1
+Trouser,Dress,1
+Dress,Coat,1
+Sandal,Ankle boot,1
+Dress,Bag,1
+Sneaker,Ankle boot,1
+Ankle boot,Sandal,1
