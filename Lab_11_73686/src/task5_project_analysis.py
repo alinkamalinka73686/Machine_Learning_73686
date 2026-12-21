@@ -41,7 +41,6 @@ def predict(sess, x):
     return np.concatenate(out)
 
 
-# ---------------- corruptions (x: N x 28 x 28 in [0,1]) ----------------
 def noise(x, s, rng):
     return np.clip(x + s * rng.standard_normal(x.shape), 0, 1).astype(np.float32)
 
@@ -95,7 +94,6 @@ def main():
     sess = ort.InferenceSession(args.model, providers=["CPUExecutionProvider"])
     print(f"{len(x)} test images, model: {args.model}")
 
-    # ---- 1. corruption test ----
     rows = []
     fig, axes = plt.subplots(1, len(EXPERIMENTS), figsize=(4 * len(EXPERIMENTS), 3.6))
     for ax, (name, (levels, fn)) in zip(axes, EXPERIMENTS.items()):
@@ -115,7 +113,6 @@ def main():
     plt.savefig(RES / "task5_corruption_curves.png", dpi=150)
     pd.DataFrame(rows).to_csv(RES / "task5_corruption_results.csv", index=False)
 
-    # ---- 2. error-slice analysis (clean data) ----
     probs = predict(sess, x)
     pred, conf = probs.argmax(1), probs.max(1)
     wrong = pred != y
@@ -142,7 +139,6 @@ def main():
     by_int.columns = ["n", "accuracy"]
     by_int.round(4).to_csv(RES / "task5_intensity_slices.csv")
 
-    # per-class accuracy under the worst corruptions
     worst = {"blur r=2": blur(x, 2), "noise s=0.3": noise(x, 0.3, np.random.default_rng(SEED)),
              "shift 3px": shift(x, 3), "occlusion 10px": occlude(x, 10, np.random.default_rng(SEED))}
     cc = pd.DataFrame({"class": CLASSES, "clean": per_class.set_index("class").loc[CLASSES, "accuracy"].values})
