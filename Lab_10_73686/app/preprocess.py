@@ -1,8 +1,3 @@
-"""Input validation and preprocessing for the Fashion-MNIST service.
-
-Input schema : 28x28 grayscale image, float32, pixel values normalised to [0, 1].
-Output schema: 10 class probabilities (softmax).
-"""
 import hashlib
 
 import numpy as np
@@ -18,11 +13,9 @@ CLASS_NAMES = [
 
 
 class InputValidationError(ValueError):
-    """Raised when a request image does not follow the input schema."""
 
 
 def validate_image(image) -> np.ndarray:
-    """Return a float32 array of shape (28, 28) or raise InputValidationError."""
     try:
         arr = np.asarray(image, dtype=np.float32)
     except (TypeError, ValueError):
@@ -42,10 +35,8 @@ def validate_image(image) -> np.ndarray:
 
 
 def to_batch(arr: np.ndarray) -> np.ndarray:
-    """(28, 28) -> (1, 1, 28, 28) float32, the layout the model expects."""
     return np.ascontiguousarray(arr, dtype=np.float32).reshape(1, 1, IMAGE_SIZE, IMAGE_SIZE)
 
 
 def input_hash(arr: np.ndarray) -> str:
-    """Short, deterministic fingerprint of an input (raw pixels are not logged)."""
     return hashlib.sha256(np.ascontiguousarray(arr, dtype=np.float32).tobytes()).hexdigest()[:16]
