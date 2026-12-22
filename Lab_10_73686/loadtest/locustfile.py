@@ -1,4 +1,3 @@
-"""Locust load test for POST /predict. Every virtual user sends requests back to back (no think time)."""
 import json
 from pathlib import Path
 
