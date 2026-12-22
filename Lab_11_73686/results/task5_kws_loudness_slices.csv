@@ -1,0 +1,5 @@
+slice,n,accuracy
+quietest 25%,1121,0.8537
+quiet-mid,1120,0.8893
+loud-mid,1121,0.9188
+loudest 25%,1119,0.8311

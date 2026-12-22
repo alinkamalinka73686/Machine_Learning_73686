@@ -1,0 +1,29 @@
+corruption,level,accuracy
+White noise (SNR dB),100.0,0.8815
+White noise (SNR dB),30.0,0.8496
+White noise (SNR dB),20.0,0.6727
+White noise (SNR dB),10.0,0.2797
+White noise (SNR dB),5.0,0.1268
+White noise (SNR dB),0.0,0.0833
+Background noise (SNR dB),100.0,0.8815
+Background noise (SNR dB),30.0,0.8505
+Background noise (SNR dB),20.0,0.743
+Background noise (SNR dB),10.0,0.5155
+Background noise (SNR dB),5.0,0.3723
+Background noise (SNR dB),0.0,0.2314
+Volume (gain),0.1,0.8085
+Volume (gain),0.25,0.8599
+Volume (gain),0.5,0.8773
+Volume (gain),1.0,0.8815
+Volume (gain),2.0,0.858
+Volume (gain),4.0,0.8075
+Time shift (ms),0.0,0.8815
+Time shift (ms),100.0,0.855
+Time shift (ms),200.0,0.8187
+Time shift (ms),300.0,0.7459
+Time shift (ms),400.0,0.6479
+Low-pass (cutoff Hz),8000.0,0.8815
+Low-pass (cutoff Hz),4000.0,0.6964
+Low-pass (cutoff Hz),2000.0,0.5841
+Low-pass (cutoff Hz),1000.0,0.3239
+Low-pass (cutoff Hz),500.0,0.1643

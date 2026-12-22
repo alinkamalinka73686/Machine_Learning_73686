@@ -1,0 +1,17 @@
+{
+  "augmentations": [
+    "noise",
+    "gain",
+    "shift",
+    "lowpass"
+  ],
+  "epochs": 15,
+  "baseline": {
+    "clean_accuracy": 0.8815,
+    "clean_macro_f1": 0.8806
+  },
+  "hardened": {
+    "clean_accuracy": 0.858,
+    "clean_macro_f1": 0.8554
+  }
+}

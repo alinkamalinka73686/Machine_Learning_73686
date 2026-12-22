@@ -1,0 +1,10 @@
+{
+  "test_accuracy": 0.8815,
+  "test_macro_f1": 0.8806,
+  "n_test": 4888,
+  "n_params": 94444,
+  "model_size_mb": 0.387,
+  "epochs": 15,
+  "per_class_train": 1500,
+  "seed": 42
+}
