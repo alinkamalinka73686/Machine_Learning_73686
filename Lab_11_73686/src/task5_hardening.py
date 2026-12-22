@@ -25,7 +25,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from torchvision import datasets
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import task5_project_analysis as t5  # reuse the same corruption functions and experiment grid
+import task5_project_analysis as t5  
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
@@ -53,7 +53,6 @@ class CNN(nn.Module):
         return self.fc2(x)
 
 
-# ---------------- training-time augmentation (torch, x: N x 1 x 28 x 28 in [0,1]) ----------------
 def blur_t(x, r):
     """Separable Gaussian blur, kernel size 4r+1, sigma r, zero padding (same as t5.blur)."""
     k = torch.exp(-(torch.arange(-2 * r, 2 * r + 1, dtype=torch.float32) ** 2) / (2 * r ** 2))
@@ -106,7 +105,6 @@ def main():
     xte = test.data.numpy().astype(np.float32) / 255.0
     yte = test.targets.numpy()
 
-    # ---- train hardened model ----
     model = CNN()
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
     loader = DataLoader(TensorDataset(xtr, ytr), batch_size=128, shuffle=True,
@@ -124,7 +122,6 @@ def main():
               f"clean test acc {acc_torch(model, xte, yte):.4f}")
     torch.save(model.state_dict(), RES / "task5_hardened_model.pt")
 
-    # ---- compare baseline (ONNX) and hardened on the full test set ----
     sess = ort.InferenceSession(args.model, providers=["CPUExecutionProvider"])
     rows = []
     fig, axes = plt.subplots(1, len(t5.EXPERIMENTS), figsize=(4 * len(t5.EXPERIMENTS), 3.6))
