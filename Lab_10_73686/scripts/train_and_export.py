@@ -1,13 +1,3 @@
-"""Train the Fashion-MNIST CNN, export it to ONNX and create all files the service and tests need.
-
-Run once from the Lab_10_73686 folder:   python scripts/train_and_export.py
-
-Creates:
-  models/fashion_cnn.onnx        final model artifact (input 1x1x28x28 float32 in [0,1] -> 10 probabilities)
-  models/metadata.json           schema, accuracy, threshold, file hash
-  models/reference_means.npy     training reference for drift detection (mean pixel intensity per image)
-  tests/data/test_1000.npz       the fixed 1000 test images used by the regression test
-"""
 import argparse
 import hashlib
 import json
@@ -46,7 +36,6 @@ class CNN(nn.Module):
 
 
 class WithSoftmax(nn.Module):
-    """The exported model returns probabilities, so the service needs no extra post-processing."""
 
     def __init__(self, model):
         super().__init__()
