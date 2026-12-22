@@ -1,12 +1,3 @@
-"""Run Locust for each concurrency level and write the result table.
-
-1) Start the service in another terminal (from Lab_10_73686), logging to a separate file:
-       Windows cmd :  set REQUEST_LOG_PATH=logs\\loadtest_requests.jsonl
-                      python -m uvicorn app.main:app --port 8000
-2) Run (from Lab_10_73686):   python loadtest/run_loadtest.py
-
-Output: loadtest/results/loadtest_table.md and loadtest/results/loadtest_table.json
-"""
 import argparse
 import csv
 import json
@@ -31,7 +22,6 @@ server_log = Path(args.server_log)
 
 
 def server_latencies(skip_lines):
-    """Server-side latencies (validation + inference, in ms) of the requests logged after skip_lines."""
     if not server_log.exists():
         return [], skip_lines
     lines = server_log.read_text(encoding="utf-8").splitlines()
