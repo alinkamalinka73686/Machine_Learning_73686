@@ -1,4 +1,3 @@
-"""Regression test: accuracy of the deployed artifact on 1000 fixed test images."""
 from pathlib import Path
 
 import numpy as np
@@ -6,8 +5,8 @@ import numpy as np
 from app.main import MODEL_PATH
 from app.model import OnnxClassifier
 
-LAB8_ACCURACY = 0.9189            # accuracy of the Lab 8 baseline model (Fashion-MNIST CNN)
-THRESHOLD = LAB8_ACCURACY - 0.02  # 0.8989
+LAB8_ACCURACY = 0.9189            
+THRESHOLD = LAB8_ACCURACY - 0.02  
 DATA = Path(__file__).parent / "data" / "test_1000.npz"
 
 
