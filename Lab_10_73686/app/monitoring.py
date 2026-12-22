@@ -57,13 +57,11 @@ def read_jsonl(path) -> list:
 
 
 def log_request(record: dict) -> None:
-    """One JSON line per request: time, input hash, prediction, confidence, latency."""
     append_jsonl(request_log_path(), record)
 
 
 
 def population_stability_index(reference, recent, bins: int = 10) -> float:
-    """PSI between the reference and the recent sample (bins taken from reference quantiles)."""
     reference = np.asarray(reference, dtype=float)
     recent = np.asarray(recent, dtype=float)
     edges = np.unique(np.quantile(reference, np.linspace(0, 1, bins + 1)))
@@ -79,7 +77,7 @@ def population_stability_index(reference, recent, bins: int = 10) -> float:
 
 
 def check_drift(reference, recent, alpha: float = KS_ALPHA, psi_threshold: float = PSI_THRESHOLD) -> dict:
-    """Compare a recent sample with the reference. Alert if KS p < alpha or PSI > threshold."""
+
     ks = stats.ks_2samp(reference, recent)
     psi = population_stability_index(reference, recent)
     reasons = []
@@ -121,13 +119,7 @@ def run_drift_check(last_n: int = 500, reference_path=DEFAULT_REFERENCE, phase=N
 
 def should_retrain(daily_alerts, accuracy_drop=None, consecutive_days: int = 3,
                    max_accuracy_drop: float = 0.05) -> dict:
-    """Retraining trigger policy.
-
-    daily_alerts : chronological list of booleans, one per day (True = drift alert that day).
-    accuracy_drop: absolute drop of accuracy against the validated baseline, e.g. 0.06 = 6 points
-                   (needs labelled feedback; None if unknown).
-    Retrain if the last `consecutive_days` days all had a drift alert, or if accuracy_drop > 5 points.
-    """
+    
     reasons = []
     last = list(daily_alerts)[-consecutive_days:]
     if len(last) == consecutive_days and all(last):
